@@ -1,0 +1,209 @@
+{
+	"info": {
+		"_postman_id": "0d754146-b70a-4349-9651-d815a039513a",
+		"name": "Keycloak testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42849806",
+		"_collection_link": "https://secu-team-4809.postman.co/workspace/Secu-team-Workspace~20468c95-0aa0-42ba-9cb8-53a7def7d6cb/collection/42849806-0d754146-b70a-4349-9651-d815a039513a?action=share&source=collection_link&creator=42849806"
+	},
+	"item": [
+		{
+			"name": "Client credentials",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "client_id",
+							"value": "legacy-merchant",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "YbVLi6VcQJvkQXB1Q4neQrQutD3nGCQO",
+							"type": "text"
+						},
+						{
+							"key": "scope",
+							"value": "read_transactions",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/realms/demo-/protocol/openid-connect/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"realms",
+						"demo-",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Direct flow testing",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "client_id",
+							"value": "native-client",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "arthur",
+							"type": "text"
+						},
+						{
+							"key": "deviceId",
+							"value": "ID ONE",
+							"type": "text"
+						},
+						{
+							"key": "deviceSecret",
+							"value": "abc-test",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/realms/demo-/protocol/openid-connect/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"realms",
+						"demo-",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Admin Token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "client_id",
+							"value": "admin-cli",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "admin",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/realms/master/protocol/openid-connect/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"realms",
+						"master",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Enroll device secret as admin",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI5UjdMMXQ3TzdOTmdSVnFtTFhPemZOdHZxLUM2Sjh2aEc3UXhoQksyRkJJIn0.eyJleHAiOjE3NjI5NTAzOTYsImlhdCI6MTc2Mjk1MDMzNiwianRpIjoib25sdHJvOjYyMTEwNzQwLTk3MmMtNDU3NS1iYzhkLTljODExYjU1MmQ1OSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYWRtaW4tY2xpIiwic2lkIjoiMWE2MWYwOGQtM2VkMS00NTU5LTg2YTEtNDkzODcwM2FjOTQyIiwic2NvcGUiOiJlbWFpbCBwcm9maWxlIn0.i8I8AqWV5PbELgxNQJ4M-8700nl3Kxfbzv82m6usf2ufDHkb8BZGLkYYxOA1bCJIbRT3qc46D2pufCXvavuIaGb4Xt7wwaHEajJgUT0xfLcV3wLctqu7xo-cIX2ICrWD8B8sR94rOBSd6saXsQSX6ea1OkvQH6eo8rEz2rlJw05X-lQDb28EYZC27wy1W2HBndQwwAGzwAPD8qnBcJheFInvZg9FuuQCiZREztdzAamvTief3feHgA8s8JsL5CgDlp_vjjv3NYiTic3Q8WKBhPcTP1aMQnl3IoSdPoPIS91KcbQ0YSkcWCyJz904reT3dSC0wQGN-OrY4KjtFxnyUQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"arthur\",\n    \"deviceName\": \"testing stuff\",\n    \"deviceSecret\": \"abc-test\",\n    \"deviceId\": \"Id_two\"\n}\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/realms/demo-/device-secret/enroll",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"realms",
+						"demo-",
+						"device-secret",
+						"enroll"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}

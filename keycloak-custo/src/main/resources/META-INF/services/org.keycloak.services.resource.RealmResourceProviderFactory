@@ -1,0 +1,2 @@
+com.example.keycloak.admin.DeviceSecretRealmResourceProviderFactory
+com.example.keycloak.apikey.ApiKeyEndpointFactory

@@ -1,0 +1,7 @@
+{
+  "realm": "demo",
+  "keycloakTokenUrl": "http://keycloak:8080/realms/demo/protocol/openid-connect/token",
+  "legacy": [
+    { "apiKeySha256": "9X_NMlZO6RbBMzsxrTf_UU4QuzrBhNaxeJ2v1hRdo0A", "clientId": "legacy-merchant", "enabled": true }
+  ]
+}
